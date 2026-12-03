@@ -17,3 +17,4 @@ github-releases-repo = "dpkimball/bindb-releases"
 include = ["packaging/LICENSE.txt", "packaging/README.txt"]
 source-tarball = false
 pr-run-mode = "skip"
+allow-dirty = ["ci"]
