@@ -3945,10 +3945,7 @@ impl BinderStore {
                     .iter()
                     .any(|pf| apply_payload_filter(pf, v.payload.as_deref())),
             };
-            if !payload_ok {
-                return false;
-            }
-            true
+            payload_ok
         });
 
         // When ORDER BY references a field not in SELECT, we need to project it

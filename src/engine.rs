@@ -99,6 +99,7 @@ impl BinderStore {
         let lock_path = store_path.join(WRITE_LOCK_FILE);
         let write_flock = fs::OpenOptions::new()
             .create(true)
+            .truncate(false)
             .read(true)
             .write(true)
             .open(&lock_path)?;
