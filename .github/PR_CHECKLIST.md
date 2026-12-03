@@ -16,21 +16,14 @@ Do not skip local lint/test/build. CI is confirmation, not the first gate.
 - [ ] Do **not** merge unless the human explicitly asks in the same message
 
 ### Code quality
-- [ ] `cargo fmt --all -- --check` passes (or repo `make lint` / `dpk-build` lint step)
-- [ ] `cargo clippy --workspace --all-targets -- -D warnings` passes
+- [ ] `cargo fmt -- --check` passes (`make lint`)
+- [ ] `cargo clippy --all-targets -- -D warnings` passes (`make lint`)
 - [ ] No secrets, API keys, or credentials in the diff
 
 ### Testing
-- [ ] `cargo test --workspace` passes (or `make test` / deliver test step)
-- [ ] New behavior has regression coverage (unit and/or integration under `crates/*/tests`)
-- [ ] Optional integrations: confirm no-op when env unset (feature flags or env vars absent do not fail commits)
-
-### Build (`make b`)
-- [ ] `make b` succeeds from the repo root
-  - Expected: `dpk-build deliver` → lint → test → build
-  - Image/deploy may skip per `dpk.toml` (`skip.deploy`); that is OK — still report the outcome
-  - If `Makefile.common` is missing: ambient `BUILD_ROOT` pollution; this Makefile forces the sibling `../dpk-build` path — do not set `BUILD_ROOT` to the project cwd
-- [ ] Record exact command + exit code / summary in the PR Test plan (and `validation.md` if present)
+- [ ] `cargo test --locked --all` passes (`make test`)
+- [ ] New behavior has regression coverage (unit and/or integration under `tests/`)
+- [ ] Record exact command + exit code in the PR Test plan
 
 ### Post-PR
 - [ ] CI green (or failures explained with next action)
