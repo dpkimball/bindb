@@ -1,0 +1,12 @@
+name: Refresh bindb store
+
+on:
+  push:
+    branches: [master]
+
+jobs:
+  refresh-bindb:
+    uses: dpkimball/dpk-ci/.github/workflows/refresh-bindb-store.yml@master
+    with:
+      repo_name: bindb
+    secrets: inherit
